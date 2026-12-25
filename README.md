@@ -1,6 +1,6 @@
 # LogicLab | Computational Logic Simulator
 
-![Java](https://img.shields.io/badge/Java-21-orange) ![Python](https://img.shields.io/badge/Python-3.10%2B-blue) ![Version](https://img.shields.io/badge/version-0.3.2-blue) ![Status](https://img.shields.io/badge/status-development-yellow)
+![Java](https://img.shields.io/badge/Java-21-orange) ![Python](https://img.shields.io/badge/Python-3.10%2B-blue) ![Version](https://img.shields.io/badge/version-0.3.3-blue) ![Status](https://img.shields.io/badge/status-development-yellow)
 
 Laboratório educacional para experimentar fundamentos da computação, comparar implementações Java e Python e aprender engenharia de software por meio de entregas incrementais.
 
@@ -19,11 +19,12 @@ Estudantes, docentes e desenvolvedores podem configurar entradas e observar resu
 ```mermaid
 flowchart LR
  U[Usuário] --> UI[Java Swing]
- UI --> J[Engine Java]
- UI --> P[ProcessBuilder]
+ UI --> S[SimulationService]
+ S --> PORT[SimulationEngine]
+ J[JavaEngine] -. implementa .-> PORT
+ P[PythonEngine] -. implementa .-> PORT
+ J --> D[Engine e Programming]
  P --> PY[Motor Python CLI]
- J --> UI
- PY --> UI
 ```
 
 ## Executar localmente
@@ -34,7 +35,7 @@ Abra a pasta raiz no IntelliJ, selecione JDK 21, importe o pom.xml e execute `br
 .\test.ps1
 python -m unittest discover -s python -v
 ```
-JUnit 5 e Surefire executam testes parametrizados. `mvn clean verify` gera o relatório `target/site/jacoco/index.html` e exige 90% de linhas e 85% de branches nos motores (não na interface). `mvn -Pstatic-analysis verify` ativa Checkstyle e SpotBugs, em perfil experimental. O script também executa Python e os contratos.
+JUnit 5 e Surefire executam testes parametrizados. `mvn clean verify` gera o relatório `target/site/jacoco/index.html` e exige 90% de linhas e 85% de branches nos motores (não na interface). `mvn -Pstatic-analysis verify` ativa Checkstyle e SpotBugs, agora obrigatório no script e CI. O script também executa Python e os contratos.
 
 ## Documentação de engenharia
 - [Visão, personas e backlog](docs/product.md)
@@ -63,3 +64,5 @@ JUnit 5 e Surefire executam testes parametrizados. `mvn clean verify` gera o rel
 
 ## Autor
 Jucelio Farias Coelho. Licença ainda não definida; publicação pública não implica autorização de reutilização.
+
+- [ADR 002 — separação dos motores](docs/adr/002-engine-port.md)

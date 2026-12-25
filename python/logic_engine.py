@@ -52,13 +52,15 @@ def simulate(mode, first, second):
     raise ValueError('Modo inválido')
 
 def main(args):
+    if args and args[0] == "--hex":
+        args = [bytes.fromhex(arg).decode("utf-8") for arg in args[1:]]
     mode, *params = args
     if mode == 'logic':
         op, a, b = params
         if a not in ('0','1') or b not in ('0','1'):
             raise ValueError('Entradas devem ser 0 ou 1')
         print('Resultado:', str(calculate(a == '1', b == '1', op)).lower())
-        print('\nTabela-verdade:', op, '\nA  B  Saida')
+        print(f'\nTabela-verdade: {op}\nA  B  Saida')
         for x in (False, True):
             for y in (False, True):
                 if op == 'NOT' and y: continue

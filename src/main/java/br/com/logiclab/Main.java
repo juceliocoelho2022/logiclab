@@ -2,10 +2,11 @@ package br.com.logiclab;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.concurrent.TimeUnit;
+import br.com.logiclab.application.*;
+import br.com.logiclab.adapter.*;
 
-public class Main {
-    private final JFrame frame = new JFrame("LogicLab v0.3.0 | Laboratório computacional");
+public final class Main {
+    private final JFrame frame = new JFrame("LogicLab v0.3.3 | Laboratório computacional");
     private final JTextField python = new JTextField("python", 16);
     private final JComboBox<String> language = new JComboBox<>(new String[]{"Java", "Python"});
     private final JTextArea output = new JTextArea(14, 50);
@@ -78,23 +79,15 @@ public class Main {
         run.setEnabled(false); status.setText("Executando..."); output.setText("Executando...");
         new SwingWorker<String,Void>() {
             protected String doInBackground() throws Exception {
-                if(tab>=2) return usePython ? callPython(executable,mode,first,second) : Programming.simulate(mode,first,second);
-                if(usePython) return logic ? callPython(executable,"logic",operator.name(),av?"1":"0",bv?"1":"0") : callPython(executable,"convert",input,Integer.toString(f),Integer.toString(t));
-                if(!logic) return "Conversão: "+input+" (base "+f+") → "+Engine.convert(input,f,t)+" (base "+t+")";
-                StringBuilder s=new StringBuilder("Resultado: "+Engine.calculate(av,bv,operator)+"\n\nTabela-verdade: "+operator+"\nA  B  Saída\n");
-                for(boolean x:new boolean[]{false,true}) for(boolean y:new boolean[]{false,true}) { if(operator==Engine.Op.NOT && y) continue; s.append(String.format("%d  %s  %d%n",x?1:0,operator==Engine.Op.NOT?"-":y?"1":"0",Engine.calculate(x,y,operator)?1:0)); }
-                return s.toString();
+                SimulationRequest request = tab >= 2
+                        ? new SimulationRequest(mode, java.util.List.of(first, second))
+                        : logic ? new SimulationRequest("logic", java.util.List.of(operator.name(), av?"1":"0", bv?"1":"0"))
+                        : new SimulationRequest("convert", java.util.List.of(input, Integer.toString(f), Integer.toString(t)));
+                String result = new SimulationService(usePython ? new PythonEngine(executable) : new JavaEngine()).execute(request);
+                return tab == 1 ? "Conversão: " + input + " (base " + f + ") → " + result + " (base " + t + ")" : result;
             }
             protected void done() { try {output.setText(get()); status.setText("Execução concluída");} catch(Exception e){status.setText("Falha na execução"); output.setText("Erro: "+(e.getCause()==null?e.getMessage():e.getCause().getMessage()));} finally {run.setEnabled(true);} }
         }.execute();
-    }
-    private static String callPython(String executable,String... args) throws Exception {
-        java.util.List<String> cmd=new java.util.ArrayList<>(); cmd.add(executable); cmd.add("python/logic_engine.py"); cmd.addAll(java.util.List.of(args));
-        java.nio.file.Path temp=java.nio.file.Files.createTempFile("logiclab-", ".txt");
-        try { ProcessBuilder builder=new ProcessBuilder(cmd).redirectErrorStream(true).redirectOutput(temp.toFile()); builder.environment().put("PYTHONIOENCODING","utf-8"); Process p=builder.start();
-            if(!p.waitFor(10,TimeUnit.SECONDS)){p.destroyForcibly(); p.waitFor(); throw new IllegalStateException("Tempo limite excedido");}
-            String result=java.nio.file.Files.readString(temp); if(p.exitValue()!=0) throw new IllegalArgumentException(result); return result;
-        } finally {java.nio.file.Files.deleteIfExists(temp);}
     }
     public static void main(String[] args) { SwingUtilities.invokeLater(Main::new); }
 }

@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
-mvn clean verify
+mvn -Pstatic-analysis clean verify
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 python -m unittest discover -s python -v
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

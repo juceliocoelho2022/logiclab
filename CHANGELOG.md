@@ -1,3 +1,7 @@
+## 0.3.3
+- Main final; porta de execução, caso de uso e adaptadores Java/Python.
+- Transporte UTF-8 hexadecimal na interface e análise estática obrigatória.
+
 # v0.3.2 — Engineering Quality
 
 - JUnit 5, Surefire, JaCoCo, CI Windows/Linux, perfil de análise estática e normalização de arquivos.
