@@ -1,3 +1,8 @@
+# v0.3.2 — Engineering Quality
+
+- JUnit 5, Surefire, JaCoCo, CI Windows/Linux, perfil de análise estática e normalização de arquivos.
+- Validação Maven e cobertura pendentes de execução.
+
 ## v0.3.1 — Contract transport fix
 
 - Encode Java probe arguments as UTF-8 hex to avoid platform command-line Unicode conversion.

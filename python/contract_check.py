@@ -2,7 +2,7 @@
 import subprocess, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
-CLASSES = sys.argv[1] if len(sys.argv)>1 else 'target/test-classes'
+CLASSES = sys.argv[1] if len(sys.argv)>1 else str(ROOT / 'target' / 'classes') + __import__('os').pathsep + str(ROOT / 'target' / 'test-classes')
 cases = [
  (['convert','FF','16','10'],'255'),
  (['convert','-42','10','2'],'-101010'),
@@ -29,5 +29,6 @@ for args, expected in cases:
     for cmd in (['java','-Dfile.encoding=UTF-8','-cp',CLASSES,'br.com.logiclab.ContractProbe'],[sys.executable,'-X','utf8','python/logic_engine.py']):
         wire_args = [arg.encode("utf-8").hex() for arg in args] if cmd[0] == "java" else args
         result=subprocess.run(cmd+wire_args,cwd=ROOT,capture_output=True,encoding='utf-8',timeout=10)
-        assert (result.returncode==1 if expected is None else result.returncode==0 and result.stdout.rstrip('\n')==expected), (args,cmd,result)
+        if not (result.returncode == 1 if expected is None else result.returncode == 0 and result.stdout.rstrip('\n') == expected):
+            raise AssertionError((args, cmd, result))
 print(f'{len(cases)} casos de contrato aprovados em ambos os motores')

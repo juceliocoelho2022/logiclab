@@ -1,6 +1,6 @@
 # LogicLab | Computational Logic Simulator
 
-![Java](https://img.shields.io/badge/Java-21-orange) ![Python](https://img.shields.io/badge/Python-3.10%2B-blue) ![Version](https://img.shields.io/badge/version-0.3.0-blue) ![Status](https://img.shields.io/badge/status-development-yellow)
+![Java](https://img.shields.io/badge/Java-21-orange) ![Python](https://img.shields.io/badge/Python-3.10%2B-blue) ![Version](https://img.shields.io/badge/version-0.3.2-blue) ![Status](https://img.shields.io/badge/status-development-yellow)
 
 Laboratório educacional para experimentar fundamentos da computação, comparar implementações Java e Python e aprender engenharia de software por meio de entregas incrementais.
 
@@ -27,14 +27,14 @@ flowchart LR
 ```
 
 ## Executar localmente
-Requisitos: JDK 21, Python 3.10+ no PATH, IntelliJ IDEA ou terminal; Maven opcional para empacotar.
+Requisitos: JDK 21, Python 3.10+ no PATH, IntelliJ IDEA ou terminal; Maven 3.9+ no PATH para testes e empacotamento.
 Abra a pasta raiz no IntelliJ, selecione JDK 21, importe o pom.xml e execute `br.com.logiclab.Main` com diretório de trabalho na raiz.
 ```powershell
 .\run.ps1
 .\test.ps1
 python -m unittest discover -s python -v
 ```
-O teste Java atual é um programa de verificações (`EngineCheck`), não uma suíte JUnit. O workflow CI executa os testes dos motores; não representa cobertura de interface.
+JUnit 5 e Surefire executam testes parametrizados. `mvn clean verify` gera o relatório `target/site/jacoco/index.html` e exige 90% de linhas e 85% de branches nos motores (não na interface). `mvn -Pstatic-analysis verify` ativa Checkstyle e SpotBugs, em perfil experimental. O script também executa Python e os contratos.
 
 ## Documentação de engenharia
 - [Visão, personas e backlog](docs/product.md)
@@ -47,6 +47,9 @@ O teste Java atual é um programa de verificações (`EngineCheck`), não uma su
 - [Contribuição e Definition of Done](CONTRIBUTING.md)
 - [Segurança](SECURITY.md)
 - [Histórico](CHANGELOG.md)
+
+## Qualidade
+- [Sprint 02 — Engineering Quality](docs/sprint-02.md)
 
 ## Roadmap
 | Versão | Objetivo | Estado |
