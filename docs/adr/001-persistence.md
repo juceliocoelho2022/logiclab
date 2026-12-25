@@ -1,0 +1,2 @@
+# ADR 001 — PostgreSQL para persistência futura
+Status: proposta. Contexto: histórico, exercícios e identidade requerem integridade relacional. Decisão: um PostgreSQL com migrations versionadas, JSONB para payloads variáveis e FKs para relações. Alternativas: SQLite (simples para desktop offline), MongoDB (flexibilidade documental). Consequências: serviço de banco e backups passam a ser necessários; não adicionar Redis, Kafka ou múltiplos bancos sem requisito mensurável. Revisar quando houver necessidade offline ou escala comprovada.

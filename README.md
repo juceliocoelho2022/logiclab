@@ -1,22 +1,59 @@
-# LogicLab — Computational Logic Simulator
+# LogicLab | Computational Logic Simulator
 
-**v0.2.0 | Java 21 · Python · Swing · Maven**
+![Java](https://img.shields.io/badge/Java-21-orange) ![Python](https://img.shields.io/badge/Python-3.10%2B-blue) ![Version](https://img.shields.io/badge/version-0.2.0-blue) ![Status](https://img.shields.io/badge/status-development-yellow)
 
-Laboratório educacional de lógica computacional com motores independentes em Java e Python.
+Laboratório educacional para experimentar fundamentos da computação, comparar implementações Java e Python e aprender engenharia de software por meio de entregas incrementais.
 
-## Recursos
-- Navegação lateral, temas Dark, Moderate e Light.
-- Oito operadores lógicos, tabelas-verdade e conversão entre bases 2, 8, 10 e 16.
-- Seleção de motor e execução assíncrona.
+## Visão e escopo
+Estudantes, docentes e desenvolvedores podem configurar entradas e observar resultados reproduzíveis. A versão atual é desktop, sem autenticação, persistência ou execução de código arbitrário. A plataforma web e o banco PostgreSQL são propostas futuras.
 
-## Executar
-Abra a raiz no IntelliJ IDEA com JDK 21 e execute `br.com.logiclab.Main` com diretório de trabalho na raiz. Python 3.10+ deve estar no PATH para usar o motor Python. No PowerShell, use `./run.ps1`.
+## Recursos atuais
+- Oito operadores: AND, OR, NOT, XOR, NAND, NOR, IMPLIES, EQUIV.
+- Tabelas-verdade e conversões inteiras entre bases 2, 8, 10 e 16.
+- Seleção Java/Python, três temas, navegação lateral e execução assíncrona.
 
-## Testes
-Execute `./test.ps1` ou `python -m unittest discover -s python -v`. O workflow GitHub Actions executa as verificações Java e Python.
+## Arquitetura atual
+```mermaid
+flowchart LR
+ U[Usuário] --> UI[Java Swing]
+ UI --> J[Engine Java]
+ UI --> P[ProcessBuilder]
+ P --> PY[Motor Python CLI]
+ J --> UI
+ PY --> UI
+```
+
+## Executar localmente
+Requisitos: JDK 21, Python 3.10+ no PATH, IntelliJ IDEA ou terminal; Maven opcional para empacotar.
+Abra a pasta raiz no IntelliJ, selecione JDK 21, importe o pom.xml e execute `br.com.logiclab.Main` com diretório de trabalho na raiz.
+```powershell
+.\run.ps1
+.\test.ps1
+python -m unittest discover -s python -v
+```
+O teste Java atual é um programa de verificações (`EngineCheck`), não uma suíte JUnit. O workflow CI executa os testes dos motores; não representa cobertura de interface.
+
+## Documentação de engenharia
+- [Visão, personas e backlog](docs/product.md)
+- [Regras de negócio e critérios de aceite](docs/business-rules.md)
+- [Arquitetura e riscos](docs/architecture.md)
+- [DER e dicionário de dados](docs/database-model.md)
+- [DDL PostgreSQL proposto](database/V001__initial_schema.sql)
+- [Estratégia de testes](docs/testing.md)
+- [ADR 001 — persistência](docs/adr/001-persistence.md)
+- [Contribuição e Definition of Done](CONTRIBUTING.md)
+- [Segurança](SECURITY.md)
+- [Histórico](CHANGELOG.md)
 
 ## Roadmap
-Próximos laboratórios: condicionais, repetições, busca, ordenação e estruturas de dados.
+| Versão | Objetivo | Estado |
+|---|---|---|
+| 0.2.0 | Desktop e motores | Implementado |
+| 0.3.0 | Condições, laços e contrato comum | Planejado |
+| 0.4.0 | Busca e ordenação | Planejado |
+| 0.5.0 | Persistência e histórico | Planejado |
+| 0.6.0 | API e frontend web | Planejado |
+| 1.0.0 | Segurança, acessibilidade e operação | Planejado |
 
 ## Autor
-Jucelio Farias Coelho
+Jucelio Farias Coelho. Licença ainda não definida; publicação pública não implica autorização de reutilização.

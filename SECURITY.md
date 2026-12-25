@@ -1,0 +1,2 @@
+# Segurança
+Não publicar credenciais, tokens, dados de estudantes ou logs privados. Reportar vulnerabilidades de forma privada ao mantenedor. Não executar código arbitrário. Antes de exposição web: autenticação, autorização por recurso, limites de entrada/tempo/memória, isolamento de execução, análise de dependências e política LGPD. Nenhuma dessas proteções futuras deve ser considerada implementada.
