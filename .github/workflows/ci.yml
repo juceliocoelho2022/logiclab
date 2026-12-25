@@ -14,3 +14,4 @@ jobs:
           python-version: '3.12'
       - run: mkdir -p target/check && javac -encoding UTF-8 -d target/check $(find src -name '*.java') && java -cp target/check br.com.logiclab.EngineCheck
       - run: python -m unittest discover -s python -v
+      - run: python python/contract_check.py target/check

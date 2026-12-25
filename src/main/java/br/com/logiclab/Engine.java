@@ -17,7 +17,10 @@ public final class Engine {
     }
     public static String convert(String value, int from, int to) {
         if (!validBase(from) || !validBase(to)) throw new IllegalArgumentException("Base inválida");
-        return new java.math.BigInteger(value.strip(), from).toString(to).toUpperCase(java.util.Locale.ROOT);
+        String normalized = value.replaceAll("^[ \t\r\n]+|[ \t\r\n]+$", "");
+        String digits = switch(from) { case 2 -> "[01]"; case 8 -> "[0-7]"; case 10 -> "[0-9]"; default -> "[0-9A-Fa-f]"; };
+        if (!normalized.matches("[+-]?" + digits + "{1,256}")) throw new NumberFormatException("Valor inválido");
+        return new java.math.BigInteger(normalized, from).toString(to).toUpperCase(java.util.Locale.ROOT);
     }
     private static boolean validBase(int base) { return base == 2 || base == 8 || base == 10 || base == 16; }
 }

@@ -7,4 +7,6 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 java -cp target/test-classes br.com.logiclab.EngineCheck
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 python -m unittest discover -s python -v
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+python python/contract_check.py target/test-classes
 exit $LASTEXITCODE

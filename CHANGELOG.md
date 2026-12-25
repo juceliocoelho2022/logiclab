@@ -1,3 +1,7 @@
+# v0.3.0
+- Três laboratórios de programação e contrato comum de conversão.
+- Testes cruzados Java/Python e CI atualizado.
+
 # Changelog
 
 ## 0.2.0

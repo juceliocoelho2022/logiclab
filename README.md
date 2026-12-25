@@ -1,6 +1,6 @@
 # LogicLab | Computational Logic Simulator
 
-![Java](https://img.shields.io/badge/Java-21-orange) ![Python](https://img.shields.io/badge/Python-3.10%2B-blue) ![Version](https://img.shields.io/badge/version-0.2.0-blue) ![Status](https://img.shields.io/badge/status-development-yellow)
+![Java](https://img.shields.io/badge/Java-21-orange) ![Python](https://img.shields.io/badge/Python-3.10%2B-blue) ![Version](https://img.shields.io/badge/version-0.3.0-blue) ![Status](https://img.shields.io/badge/status-development-yellow)
 
 Laboratório educacional para experimentar fundamentos da computação, comparar implementações Java e Python e aprender engenharia de software por meio de entregas incrementais.
 
@@ -11,6 +11,9 @@ Estudantes, docentes e desenvolvedores podem configurar entradas e observar resu
 - Oito operadores: AND, OR, NOT, XOR, NAND, NOR, IMPLIES, EQUIV.
 - Tabelas-verdade e conversões inteiras entre bases 2, 8, 10 e 16.
 - Seleção Java/Python, três temas, navegação lateral e execução assíncrona.
+
+- Variáveis (soma e produto), condicionais (comparação) e repetições (acumulador com rastreamento).
+- Contrato de conversão ASCII, até 256 dígitos; testes cruzados Java/Python.
 
 ## Arquitetura atual
 ```mermaid
@@ -49,7 +52,7 @@ O teste Java atual é um programa de verificações (`EngineCheck`), não uma su
 | Versão | Objetivo | Estado |
 |---|---|---|
 | 0.2.0 | Desktop e motores | Implementado |
-| 0.3.0 | Condições, laços e contrato comum | Planejado |
+| 0.3.0 | Condições, laços e contrato comum | Implementado |
 | 0.4.0 | Busca e ordenação | Planejado |
 | 0.5.0 | Persistência e histórico | Planejado |
 | 0.6.0 | API e frontend web | Planejado |

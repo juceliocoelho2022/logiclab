@@ -24,3 +24,8 @@
 - CA07 / RN09: dado usuário A, ao solicitar histórico de B, negar acesso.
 - CA08 / RN10: dada execução SUCCESS, rejeitar transição para RUNNING.
 - CA09 / RN11: rejeitar pontuação 101 e tentativa sem exercício válido.
+
+## Regras da sprint 01
+- RN13: variáveis e comparação aceitam inteiros ASCII de magnitude até 1000000.
+- RN14: repetição limitada a 0–100 iterações; registrar cada atualização do acumulador na saída.
+- RN15: conversão aceita até 256 dígitos ASCII válidos, sinal opcional e espaços ASCII externos; rejeita prefixos e underscores.
