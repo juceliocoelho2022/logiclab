@@ -71,7 +71,7 @@ def main(args):
         print(convert(value, int(source), int(target)))
     elif mode in ('variables','condition','loop'):
         print(simulate(mode, *params))
-    elif mode in ('bubble','selection','insertion','linear','binary'):
+    elif mode in ('bubble','selection','insertion','linear','binary','merge','quick'):
         print(execute_algorithm(mode, *params))
     else: raise ValueError('Modo inválido')
 

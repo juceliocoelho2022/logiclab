@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 final class DesignPatternsTest {
     @Test void factorySelectsJava() { assertInstanceOf(JavaEngine.class, EngineFactory.create(EngineFactory.Kind.JAVA, "python")); }
     @Test void factorySelectsPython() { assertInstanceOf(PythonEngine.class, EngineFactory.create(EngineFactory.Kind.PYTHON, "python")); }
-    @Test void registryContainsTenLabs() { assertEquals(10, LaboratoryRegistry.all().size()); }
+    @Test void registryContainsTwelveLabs() { assertEquals(12, LaboratoryRegistry.all().size()); }
     @Test void registryRejectsUnknown() { assertThrows(IllegalArgumentException.class, () -> LaboratoryRegistry.require("unknown")); }
     @Test void commandDelegates() throws Exception {
         var request = new SimulationRequest("convert", List.of("FF", "16", "10"));

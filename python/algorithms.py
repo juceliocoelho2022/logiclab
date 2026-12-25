@@ -41,6 +41,40 @@ def execute(mode, raw, target):
                 a[j-1], a[j] = a[j], a[j-1]
                 swaps += 1
                 steps.append(str(a))
+    elif mode == 'merge':
+        def merge(lo, hi):
+            nonlocal c
+            if hi-lo <= 1: return
+            mid = (lo+hi)//2
+            merge(lo, mid)
+            merge(mid, hi)
+            left, right = a[lo:mid], a[mid:hi]
+            i = j = 0
+            for k in range(lo, hi):
+                if i == len(left): a[k] = right[j]; j += 1
+                elif j == len(right): a[k] = left[i]; i += 1
+                else:
+                    c += 1
+                    if left[i] <= right[j]: a[k] = left[i]; i += 1
+                    else: a[k] = right[j]; j += 1
+            steps.append(str(a))
+        merge(0, len(a))
+    elif mode == 'quick':
+        def quick(lo, hi):
+            nonlocal c, swaps
+            if lo >= hi: return
+            pivot, i = a[hi], lo
+            for j in range(lo, hi):
+                c += 1
+                if a[j] <= pivot:
+                    if i != j:
+                        a[i], a[j] = a[j], a[i]; swaps += 1; steps.append(str(a))
+                    i += 1
+            if i != hi:
+                a[i], a[hi] = a[hi], a[i]; swaps += 1; steps.append(str(a))
+            quick(lo, i-1)
+            quick(i+1, hi)
+        quick(0, len(a)-1)
     elif mode == 'linear':
         key = parse(target)
         for i, n in enumerate(a):

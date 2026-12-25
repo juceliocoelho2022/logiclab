@@ -6,7 +6,7 @@ import br.com.logiclab.application.*;
 import br.com.logiclab.adapter.*;
 
 public final class Main {
-    private final JFrame frame = new JFrame("LogicLab v0.4.0 | Laboratório computacional");
+    private final JFrame frame = new JFrame("LogicLab v0.4.1 | Laboratório computacional");
     private final JTextField python = new JTextField("python", 16);
     private final JComboBox<String> language = new JComboBox<>(new String[]{"Java", "Python"});
     private final JTextArea output = new JTextArea(14, 50);
@@ -20,12 +20,17 @@ public final class Main {
     private final JLabel status = new JLabel("Pronto para executar");
     private final JLabel heading = new JLabel("Laboratório de lógica computacional");
     private final JTextField va = new JTextField("10",8), vb = new JTextField("5",8), ca = new JTextField("10",8), cb = new JTextField("5",8), count = new JTextField("5",8);
-    private final JTextField[] vectors = new JTextField[5], targets = new JTextField[5];
+    private final JTextField[] vectors = new JTextField[7], targets = new JTextField[7];
     private final JSlider step = new JSlider(0,0,0);
     private final JTextArea visual = new JTextArea(8,40);
     private final java.util.List<String> snapshots = new java.util.ArrayList<>();
+    private final BarChart chart = new BarChart();
+    private final javax.swing.Timer animation = new javax.swing.Timer(400, e -> {
+        if (step.getValue() < step.getMaximum()) step.setValue(step.getValue()+1);
+        else ((javax.swing.Timer)e.getSource()).stop();
+    });
     private void showStep() {
-        if (snapshots.isEmpty()) { visual.setText(""); return; }
+        if (snapshots.isEmpty()) { visual.setText(""); chart.setValues(new int[0]); return; }
         String row = snapshots.get(step.getValue());
         StringBuilder text = new StringBuilder("Etapa " + (step.getValue()+1) + " / " + snapshots.size() + "\n");
         if (row.startsWith("Indice:")) text.append(row,0,row.indexOf("Inicio:")).append("\n");
@@ -34,6 +39,7 @@ public final class Main {
         for (String n : nums) max = Math.max(max,Math.abs(Integer.parseInt(n)));
         for (String n : nums) { int v = Integer.parseInt(n); text.append(String.format("%4d | %s%s%n",v,v<0?"-":"+","█".repeat(Math.abs(v)*24/max))); }
         visual.setText(text.toString());
+        chart.setValues(java.util.Arrays.stream(nums).mapToInt(Integer::parseInt).toArray());
     }
     private void applyTheme() {
         int mode=theme.getSelectedIndex();
@@ -79,14 +85,31 @@ public final class Main {
         tabs.addTab("Variáveis",panel(new JLabel("A:"),va,new JLabel("B:"),vb,new JLabel("Soma e produto")));
         tabs.addTab("Condicionais",panel(new JLabel("A:"),ca,new JLabel("B:"),cb,new JLabel("Comparar A e B")));
         tabs.addTab("Repetições",panel(new JLabel("N (0–100):"),count,new JLabel("Somar de 1 até N")));
-        for (int i=0;i<5;i++) {
+        for (int i=0;i<7;i++) {
             vectors[i]=new JTextField(i==4?"11, 12, 22, 25, 34, 64, 90":"64, 34, 25, 12, 22, 11, 90",25);
             targets[i]=new JTextField("25",5);
-            tabs.addTab(LaboratoryRegistry.all().get(i+5).title(),panel(new JLabel("Vetor:"),vectors[i],new JLabel(i>=3?"Buscar:":"Alvo (ignorado):"),targets[i]));
+            tabs.addTab(LaboratoryRegistry.all().get(i+5).title(),panel(new JLabel("Vetor:"),vectors[i],new JLabel((i==3||i==4)?"Buscar:":"Alvo (ignorado):"),targets[i]));
         }
         visual.setEditable(false); visual.setFont(new Font(Font.MONOSPACED,Font.PLAIN,13));
         step.addChangeListener(e -> showStep());
-        JPanel tracePanel = new JPanel(new BorderLayout()); tracePanel.add(new JScrollPane(visual)); tracePanel.add(step,BorderLayout.SOUTH);
+        JPanel tracePanel = new JPanel(new BorderLayout()); tracePanel.add(chart, BorderLayout.CENTER);
+        JButton play = new JButton("Reproduzir"), pause = new JButton("Pausar"), reset = new JButton("Reiniciar"), random = new JButton("Gerar vetor");
+        JSlider speed = new JSlider(50, 1000, 400);
+        play.addActionListener(e -> { if (!snapshots.isEmpty()) { if (step.getValue()==step.getMaximum()) step.setValue(0); animation.start(); } });
+        pause.addActionListener(e -> animation.stop());
+        reset.addActionListener(e -> { animation.stop(); step.setValue(0); });
+        speed.addChangeListener(e -> animation.setDelay(1050-speed.getValue()));
+        random.addActionListener(e -> {
+            int selected = tabs.getSelectedIndex();
+            if (selected < 5) return;
+            int[] values = java.util.concurrent.ThreadLocalRandom.current().ints(10,-99,100).toArray();
+            if (selected == 9) java.util.Arrays.sort(values);
+            vectors[selected-5].setText(java.util.Arrays.toString(values).replace("[", "").replace("]", ""));
+        });
+        JPanel controls = new JPanel(new BorderLayout());
+        controls.add(step, BorderLayout.NORTH);
+        controls.add(panel(play,pause,reset,random,new JLabel("Velocidade"),speed),BorderLayout.SOUTH);
+        tracePanel.add(controls,BorderLayout.SOUTH);
         output.setEditable(false); output.setFont(new Font(Font.MONOSPACED,Font.PLAIN,15));
         JPanel center = new JPanel(new BorderLayout()); center.add(tabs,BorderLayout.NORTH); center.add(new JSplitPane(JSplitPane.VERTICAL_SPLIT,new JScrollPane(output),tracePanel),BorderLayout.CENTER); frame.add(center);
         output.setBorder(BorderFactory.createEmptyBorder(18,18,18,18));
@@ -106,7 +129,7 @@ public final class Main {
         boolean logic = tab==0, usePython = language.getSelectedIndex()==1;
         boolean av=a.isSelected(), bv=b.isSelected(); Engine.Op operator=(Engine.Op)op.getSelectedItem();
         String input=value.getText(), executable=python.getText().strip(); int f=(Integer)from.getSelectedItem(), t=(Integer)to.getSelectedItem();
-        snapshots.clear(); step.setValue(0); visual.setText(""); run.setEnabled(false); status.setText("Executando..."); output.setText("Executando...");
+        animation.stop(); snapshots.clear(); chart.setValues(new int[0]); step.setValue(0); visual.setText(""); run.setEnabled(false); status.setText("Executando..."); output.setText("Executando...");
         new SwingWorker<String,Void>() {
             protected String doInBackground() throws Exception {
                 SimulationRequest request = tab >= 2

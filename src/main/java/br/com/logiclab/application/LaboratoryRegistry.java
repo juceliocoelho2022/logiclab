@@ -14,7 +14,9 @@ public final class LaboratoryRegistry {
             new Laboratory("selection", "Selection Sort", 2),
             new Laboratory("insertion", "Insertion Sort", 2),
             new Laboratory("linear", "Busca linear", 2),
-            new Laboratory("binary", "Busca binária", 2));
+            new Laboratory("binary", "Busca binária", 2),
+            new Laboratory("merge", "Merge Sort", 2),
+            new Laboratory("quick", "Quick Sort", 2));
     private LaboratoryRegistry() { }
     public static List<Laboratory> all() { return LABS; }
     public static Laboratory require(String mode) {

@@ -1,3 +1,7 @@
+# v0.4.1 — Advanced Algorithms & Animation
+
+Merge Sort, Quick Sort e animação Swing.
+
 # v0.4.0 — Algorithm Visualizer
 - Cinco algoritmos em Java e Python, visualização manual e testes.
 

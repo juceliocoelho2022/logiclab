@@ -34,6 +34,10 @@ cases += [
  (['binary','3,1,2','1'],None),
  (['bubble','1,,2','0'],None),
 ]
+cases += [
+ (['merge','3,1,2','0'],'Inicio: [3, 1, 2]\n[3, 1, 2]\n[1, 2, 3]\nResultado: [1, 2, 3]\nComparacoes: 3\nTrocas: 0'),
+ (['quick','3,1,2','0'],'Inicio: [3, 1, 2]\n[1, 3, 2]\n[1, 2, 3]\nResultado: [1, 2, 3]\nComparacoes: 2\nTrocas: 2'),
+]
 for args, expected in cases:
     for cmd in (['java','-Dfile.encoding=UTF-8','-cp',CLASSES,'br.com.logiclab.ContractProbe'],[sys.executable,'-X','utf8','python/logic_engine.py']):
         wire_args = [arg.encode("utf-8").hex() for arg in args] if cmd[0] == "java" else args

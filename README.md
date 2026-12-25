@@ -1,6 +1,6 @@
 # LogicLab | Computational Logic Simulator
 
-![Java](https://img.shields.io/badge/Java-21-orange) ![Python](https://img.shields.io/badge/Python-3.10%2B-blue) ![Version](https://img.shields.io/badge/version-0.3.3-blue) ![Status](https://img.shields.io/badge/status-development-yellow)
+![Java](https://img.shields.io/badge/Java-21-orange) ![Python](https://img.shields.io/badge/Python-3.10%2B-blue) ![Version](https://img.shields.io/badge/version-0.4.1-blue) ![Status](https://img.shields.io/badge/status-development-yellow)
 
 Laboratório educacional para experimentar fundamentos da computação, comparar implementações Java e Python e aprender engenharia de software por meio de entregas incrementais.
 
@@ -57,7 +57,7 @@ JUnit 5 e Surefire executam testes parametrizados. `mvn clean verify` gera o rel
 |---|---|---|
 | 0.2.0 | Desktop e motores | Implementado |
 | 0.3.0 | Condições, laços e contrato comum | Implementado |
-| 0.4.0 | Busca e ordenação | Planejado |
+| 0.4.1 | Busca e ordenação | Planejado |
 | 0.5.0 | Persistência e histórico | Planejado |
 | 0.6.0 | API e frontend web | Planejado |
 | 1.0.0 | Segurança, acessibilidade e operação | Planejado |
@@ -67,9 +67,13 @@ Jucelio Farias Coelho. Licença ainda não definida; publicação pública não 
 
 - [ADR 002 — separação dos motores](docs/adr/002-engine-port.md)
 
-## v0.4.0 — Design Patterns
+## v0.4.1 — Design Patterns
 
 Strategy, Simple Factory, Command, Registry e Adapter. Consulte [ADR 003](docs/adr/003-patterns.md).
 
 ## Algorithm Visualizer
 Cinco novos laboratórios: Bubble, Selection, Insertion, busca linear e binária. Vetores de 1 a 30 inteiros entre -999 e 999. Controle manual de etapas, barras textuais, contadores e rastreamento. Busca binária exige ordem crescente; índice começa em zero, -1 indica ausência. Comparações de busca contam posições visitadas, sem incluir validação da ordenação.
+
+## v0.4.1 — Advanced Algorithms & Animation
+
+12 laboratórios; Merge Sort e Quick Sort em Java e Python, gráfico Swing, reprodução, pausa, velocidade e vetores aleatórios. Consulte [Sprint 05](docs/sprint-05.md).

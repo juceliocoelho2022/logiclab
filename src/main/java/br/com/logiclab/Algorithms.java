@@ -43,6 +43,12 @@ public final class Algorithms {
                     }
                 }
             }
+            case "merge", "quick" -> {
+                int[] metrics = new int[2];
+                if (mode.equals("merge")) merge(a, 0, a.length, steps, metrics);
+                else quick(a, 0, a.length - 1, steps, metrics);
+                comparisons = metrics[0]; swaps = metrics[1];
+            }
             case "linear" -> {
                 int key = parse(target);
                 for (int i = 0; i < a.length; i++) { comparisons++; steps.add("Indice: " + i); if (a[i] == key) { found = i; break; } }
@@ -64,6 +70,34 @@ public final class Algorithms {
         steps.add("Trocas: " + swaps);
         if (mode.equals("linear") || mode.equals("binary")) steps.add("Encontrado: " + found);
         return String.join("\n", steps);
+    }
+    private static void merge(int[] a, int lo, int hi, List<String> steps, int[] metrics) {
+        if (hi - lo <= 1) return;
+        int mid = (lo + hi) / 2;
+        merge(a, lo, mid, steps, metrics);
+        merge(a, mid, hi, steps, metrics);
+        int[] copy = Arrays.copyOfRange(a, lo, hi);
+        int i = 0, j = mid - lo;
+        for (int k = lo; k < hi; k++) {
+            if (i == mid - lo) a[k] = copy[j++];
+            else if (j == copy.length) a[k] = copy[i++];
+            else { metrics[0]++; a[k] = copy[i] <= copy[j] ? copy[i++] : copy[j++]; }
+        }
+        steps.add(Arrays.toString(a));
+    }
+    private static void quick(int[] a, int lo, int hi, List<String> steps, int[] metrics) {
+        if (lo >= hi) return;
+        int pivot = a[hi], i = lo;
+        for (int j = lo; j < hi; j++) {
+            metrics[0]++;
+            if (a[j] <= pivot) {
+                if (i != j) { swap(a, i, j); metrics[1]++; steps.add(Arrays.toString(a)); }
+                i++;
+            }
+        }
+        if (i != hi) { swap(a, i, hi); metrics[1]++; steps.add(Arrays.toString(a)); }
+        quick(a, lo, i - 1, steps, metrics);
+        quick(a, i + 1, hi, steps, metrics);
     }
     private static int parse(String s) {
         if (!s.matches("[+-]?[0-9]{1,4}")) throw new IllegalArgumentException("Inteiro invalido");
