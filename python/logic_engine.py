@@ -1,6 +1,7 @@
 """Motor independente de lógica computacional."""
 import sys
 import re
+from algorithms import execute as execute_algorithm
 
 def calculate(a: bool, b: bool, op: str) -> bool:
     match op:
@@ -70,6 +71,8 @@ def main(args):
         print(convert(value, int(source), int(target)))
     elif mode in ('variables','condition','loop'):
         print(simulate(mode, *params))
+    elif mode in ('bubble','selection','insertion','linear','binary'):
+        print(execute_algorithm(mode, *params))
     else: raise ValueError('Modo inválido')
 
 if __name__ == '__main__':

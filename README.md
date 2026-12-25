@@ -67,6 +67,9 @@ Jucelio Farias Coelho. Licença ainda não definida; publicação pública não 
 
 - [ADR 002 — separação dos motores](docs/adr/002-engine-port.md)
 
-## v0.3.4 — Design Patterns
+## v0.4.0 — Design Patterns
 
 Strategy, Simple Factory, Command, Registry e Adapter. Consulte [ADR 003](docs/adr/003-patterns.md).
+
+## Algorithm Visualizer
+Cinco novos laboratórios: Bubble, Selection, Insertion, busca linear e binária. Vetores de 1 a 30 inteiros entre -999 e 999. Controle manual de etapas, barras textuais, contadores e rastreamento. Busca binária exige ordem crescente; índice começa em zero, -1 indica ausência. Comparações de busca contam posições visitadas, sem incluir validação da ordenação.

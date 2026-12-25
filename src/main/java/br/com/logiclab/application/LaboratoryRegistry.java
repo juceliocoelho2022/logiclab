@@ -9,7 +9,12 @@ public final class LaboratoryRegistry {
             new Laboratory("convert", "Sistemas numéricos", 3),
             new Laboratory("variables", "Variáveis", 2),
             new Laboratory("condition", "Condicionais", 2),
-            new Laboratory("loop", "Repetições", 2));
+            new Laboratory("loop", "Repetições", 2),
+            new Laboratory("bubble", "Bubble Sort", 2),
+            new Laboratory("selection", "Selection Sort", 2),
+            new Laboratory("insertion", "Insertion Sort", 2),
+            new Laboratory("linear", "Busca linear", 2),
+            new Laboratory("binary", "Busca binária", 2));
     private LaboratoryRegistry() { }
     public static List<Laboratory> all() { return LABS; }
     public static Laboratory require(String mode) {

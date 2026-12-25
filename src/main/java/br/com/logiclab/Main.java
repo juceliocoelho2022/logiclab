@@ -6,7 +6,7 @@ import br.com.logiclab.application.*;
 import br.com.logiclab.adapter.*;
 
 public final class Main {
-    private final JFrame frame = new JFrame("LogicLab v0.3.4 | Laboratório computacional");
+    private final JFrame frame = new JFrame("LogicLab v0.4.0 | Laboratório computacional");
     private final JTextField python = new JTextField("python", 16);
     private final JComboBox<String> language = new JComboBox<>(new String[]{"Java", "Python"});
     private final JTextArea output = new JTextArea(14, 50);
@@ -20,6 +20,21 @@ public final class Main {
     private final JLabel status = new JLabel("Pronto para executar");
     private final JLabel heading = new JLabel("Laboratório de lógica computacional");
     private final JTextField va = new JTextField("10",8), vb = new JTextField("5",8), ca = new JTextField("10",8), cb = new JTextField("5",8), count = new JTextField("5",8);
+    private final JTextField[] vectors = new JTextField[5], targets = new JTextField[5];
+    private final JSlider step = new JSlider(0,0,0);
+    private final JTextArea visual = new JTextArea(8,40);
+    private final java.util.List<String> snapshots = new java.util.ArrayList<>();
+    private void showStep() {
+        if (snapshots.isEmpty()) { visual.setText(""); return; }
+        String row = snapshots.get(step.getValue());
+        StringBuilder text = new StringBuilder("Etapa " + (step.getValue()+1) + " / " + snapshots.size() + "\n");
+        if (row.startsWith("Indice:")) text.append(row,0,row.indexOf("Inicio:")).append("\n");
+        String[] nums = row.substring(row.indexOf('[')+1,row.indexOf(']')).split(", ");
+        int max = 1;
+        for (String n : nums) max = Math.max(max,Math.abs(Integer.parseInt(n)));
+        for (String n : nums) { int v = Integer.parseInt(n); text.append(String.format("%4d | %s%s%n",v,v<0?"-":"+","█".repeat(Math.abs(v)*24/max))); }
+        visual.setText(text.toString());
+    }
     private void applyTheme() {
         int mode=theme.getSelectedIndex();
         Color bg=Color.decode(mode==0?"#111827":mode==1?"#E2E8F0":"#F8FAFC");
@@ -45,7 +60,7 @@ public final class Main {
         frame.add(header,BorderLayout.NORTH);
         JPanel sidebar=new JPanel(); sidebar.setLayout(new BoxLayout(sidebar,BoxLayout.Y_AXIS));
         sidebar.setBorder(BorderFactory.createEmptyBorder(18,12,18,12));
-        JLabel brand=new JLabel("LOGICLAB  /  03"); brand.setFont(new Font(Font.SANS_SERIF,Font.BOLD,18)); sidebar.add(brand);
+        JLabel brand=new JLabel("LOGICLAB  /  04"); brand.setFont(new Font(Font.SANS_SERIF,Font.BOLD,18)); sidebar.add(brand);
         sidebar.add(Box.createVerticalStrut(24));
         for (int i = 0; i < LaboratoryRegistry.all().size(); i++) {
             int index = i;
@@ -64,8 +79,16 @@ public final class Main {
         tabs.addTab("Variáveis",panel(new JLabel("A:"),va,new JLabel("B:"),vb,new JLabel("Soma e produto")));
         tabs.addTab("Condicionais",panel(new JLabel("A:"),ca,new JLabel("B:"),cb,new JLabel("Comparar A e B")));
         tabs.addTab("Repetições",panel(new JLabel("N (0–100):"),count,new JLabel("Somar de 1 até N")));
+        for (int i=0;i<5;i++) {
+            vectors[i]=new JTextField(i==4?"11, 12, 22, 25, 34, 64, 90":"64, 34, 25, 12, 22, 11, 90",25);
+            targets[i]=new JTextField("25",5);
+            tabs.addTab(LaboratoryRegistry.all().get(i+5).title(),panel(new JLabel("Vetor:"),vectors[i],new JLabel(i>=3?"Buscar:":"Alvo (ignorado):"),targets[i]));
+        }
+        visual.setEditable(false); visual.setFont(new Font(Font.MONOSPACED,Font.PLAIN,13));
+        step.addChangeListener(e -> showStep());
+        JPanel tracePanel = new JPanel(new BorderLayout()); tracePanel.add(new JScrollPane(visual)); tracePanel.add(step,BorderLayout.SOUTH);
         output.setEditable(false); output.setFont(new Font(Font.MONOSPACED,Font.PLAIN,15));
-        JPanel center = new JPanel(new BorderLayout()); center.add(tabs,BorderLayout.NORTH); center.add(new JScrollPane(output),BorderLayout.CENTER); frame.add(center);
+        JPanel center = new JPanel(new BorderLayout()); center.add(tabs,BorderLayout.NORTH); center.add(new JSplitPane(JSplitPane.VERTICAL_SPLIT,new JScrollPane(output),tracePanel),BorderLayout.CENTER); frame.add(center);
         output.setBorder(BorderFactory.createEmptyBorder(18,18,18,18));
         output.setText("Selecione um laboratório, configure as entradas e execute a simulação.");
         run.setFont(new Font(Font.SANS_SERIF,Font.BOLD,14));
@@ -77,13 +100,13 @@ public final class Main {
     }
     private void execute() {
         int tab = tabs.getSelectedIndex();
-        String mode = tab==2?"variables":tab==3?"condition":"loop";
-        String first = tab==2?va.getText():tab==3?ca.getText():count.getText();
-        String second = tab==2?vb.getText():tab==3?cb.getText():"0";
+        String mode = LaboratoryRegistry.all().get(tab).mode();
+        String first = tab>=5?vectors[tab-5].getText():tab==2?va.getText():tab==3?ca.getText():count.getText();
+        String second = tab>=5?targets[tab-5].getText():tab==2?vb.getText():tab==3?cb.getText():"0";
         boolean logic = tab==0, usePython = language.getSelectedIndex()==1;
         boolean av=a.isSelected(), bv=b.isSelected(); Engine.Op operator=(Engine.Op)op.getSelectedItem();
         String input=value.getText(), executable=python.getText().strip(); int f=(Integer)from.getSelectedItem(), t=(Integer)to.getSelectedItem();
-        run.setEnabled(false); status.setText("Executando..."); output.setText("Executando...");
+        snapshots.clear(); step.setValue(0); visual.setText(""); run.setEnabled(false); status.setText("Executando..."); output.setText("Executando...");
         new SwingWorker<String,Void>() {
             protected String doInBackground() throws Exception {
                 SimulationRequest request = tab >= 2
@@ -93,7 +116,7 @@ public final class Main {
                 String result = new SimulationCommand(new SimulationService(EngineFactory.create(usePython ? EngineFactory.Kind.PYTHON : EngineFactory.Kind.JAVA, executable)), request).execute();
                 return tab == 1 ? "Conversão: " + input + " (base " + f + ") → " + result + " (base " + t + ")" : result;
             }
-            protected void done() { try {output.setText(get()); status.setText("Execução concluída");} catch(Exception e){status.setText("Falha na execução"); output.setText("Erro: "+(e.getCause()==null?e.getMessage():e.getCause().getMessage()));} finally {run.setEnabled(true);} }
+            protected void done() { try {String result=get(); output.setText(result); snapshots.clear(); if(tab>=5) for(String line:result.split("\n")) if(line.startsWith("[") || line.startsWith("Inicio:")) snapshots.add(line); else if(line.startsWith("Indice:") && !snapshots.isEmpty()) snapshots.add(line + " " + snapshots.get(0)); step.setValue(0); step.setMaximum(Math.max(0,snapshots.size()-1)); showStep(); status.setText("Execução concluída");} catch(Exception e){status.setText("Falha na execução"); output.setText("Erro: "+(e.getCause()==null?e.getMessage():e.getCause().getMessage()));} finally {run.setEnabled(true);} }
         }.execute();
     }
     public static void main(String[] args) { SwingUtilities.invokeLater(Main::new); }

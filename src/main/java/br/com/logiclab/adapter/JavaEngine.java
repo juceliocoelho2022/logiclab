@@ -11,6 +11,7 @@ public final class JavaEngine implements SimulationEngine {
         return switch (request.mode()) {
             case "convert" -> Engine.convert(args.get(0), Integer.parseInt(args.get(1)), Integer.parseInt(args.get(2)));
             case "logic" -> logic(Engine.Op.valueOf(args.get(0)), bit(args.get(1)), bit(args.get(2)));
+            case "bubble", "selection", "insertion", "linear", "binary" -> br.com.logiclab.Algorithms.execute(request.mode(), args.get(0), args.get(1));
             default -> Programming.simulate(request.mode(), args.get(0), args.get(1));
         };
     }

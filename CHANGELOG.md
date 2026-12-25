@@ -1,3 +1,6 @@
+# v0.4.0 — Algorithm Visualizer
+- Cinco algoritmos em Java e Python, visualização manual e testes.
+
 ## 0.3.3
 - Main final; porta de execução, caso de uso e adaptadores Java/Python.
 - Transporte UTF-8 hexadecimal na interface e análise estática obrigatória.

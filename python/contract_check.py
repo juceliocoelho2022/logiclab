@@ -25,6 +25,15 @@ cases = [
  (['loop','0','0'],'soma = 0\nResultado: 0'),
  (['loop','101','0'],None), (['loop','-1','0'],None),
 ]
+cases += [
+ (['bubble','3,1,2','0'],'Inicio: [3, 1, 2]\n[1, 3, 2]\n[1, 2, 3]\n[1, 2, 3]\nResultado: [1, 2, 3]\nComparacoes: 3\nTrocas: 2'),
+ (['selection','3,1,2','0'],'Inicio: [3, 1, 2]\n[1, 3, 2]\n[1, 2, 3]\nResultado: [1, 2, 3]\nComparacoes: 3\nTrocas: 2'),
+ (['insertion','3,1,2','0'],'Inicio: [3, 1, 2]\n[1, 3, 2]\n[1, 2, 3]\nResultado: [1, 2, 3]\nComparacoes: 3\nTrocas: 2'),
+ (['linear','3,1,2','1'],'Inicio: [3, 1, 2]\nIndice: 0\nIndice: 1\nResultado: [3, 1, 2]\nComparacoes: 2\nTrocas: 0\nEncontrado: 1'),
+ (['binary','1,2,3','2'],'Inicio: [1, 2, 3]\nIndice: 1\nResultado: [1, 2, 3]\nComparacoes: 1\nTrocas: 0\nEncontrado: 1'),
+ (['binary','3,1,2','1'],None),
+ (['bubble','1,,2','0'],None),
+]
 for args, expected in cases:
     for cmd in (['java','-Dfile.encoding=UTF-8','-cp',CLASSES,'br.com.logiclab.ContractProbe'],[sys.executable,'-X','utf8','python/logic_engine.py']):
         wire_args = [arg.encode("utf-8").hex() for arg in args] if cmd[0] == "java" else args
