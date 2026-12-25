@@ -25,3 +25,7 @@
 
 ## Documentação de engenharia (sem mudança de runtime)
 - Product brief, backlog, regras, DER, DDL proposto, ADR e estratégia de QA.
+
+## 0.3.4
+- Fábrica de motores, comando de execução e registro de laboratórios.
+- Cinco novos testes JUnit.

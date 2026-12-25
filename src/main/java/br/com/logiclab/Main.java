@@ -6,7 +6,7 @@ import br.com.logiclab.application.*;
 import br.com.logiclab.adapter.*;
 
 public final class Main {
-    private final JFrame frame = new JFrame("LogicLab v0.3.3 | Laboratório computacional");
+    private final JFrame frame = new JFrame("LogicLab v0.3.4 | Laboratório computacional");
     private final JTextField python = new JTextField("python", 16);
     private final JComboBox<String> language = new JComboBox<>(new String[]{"Java", "Python"});
     private final JTextArea output = new JTextArea(14, 50);
@@ -47,8 +47,15 @@ public final class Main {
         sidebar.setBorder(BorderFactory.createEmptyBorder(18,12,18,12));
         JLabel brand=new JLabel("LOGICLAB  /  03"); brand.setFont(new Font(Font.SANS_SERIF,Font.BOLD,18)); sidebar.add(brand);
         sidebar.add(Box.createVerticalStrut(24));
-        for(String name:new String[]{"01  Lógica booleana","02  Sistemas numéricos","03  Variáveis","04  Condicionais","05  Repetições"}) {
-            int index=Integer.parseInt(name.substring(0,2))-1; JButton nav=new JButton(name); nav.setAlignmentX(Component.LEFT_ALIGNMENT); nav.setMaximumSize(new Dimension(220,42)); nav.addActionListener(e->tabs.setSelectedIndex(index)); sidebar.add(nav); sidebar.add(Box.createVerticalStrut(8));
+        for (int i = 0; i < LaboratoryRegistry.all().size(); i++) {
+            int index = i;
+            var lab = LaboratoryRegistry.all().get(i);
+            JButton nav = new JButton(String.format("%02d  %s", i + 1, lab.title()));
+            nav.setAlignmentX(Component.LEFT_ALIGNMENT);
+            nav.setMaximumSize(new Dimension(220,42));
+            nav.addActionListener(e -> tabs.setSelectedIndex(index));
+            sidebar.add(nav);
+            sidebar.add(Box.createVerticalStrut(8));
         }
         sidebar.add(Box.createVerticalGlue()); sidebar.add(new JLabel("Java 21  |  Python")); frame.add(sidebar,BorderLayout.WEST);
         tabs.addTab("Lógica booleana",panel(new JLabel("Operador:"),op,a,b));
@@ -83,7 +90,7 @@ public final class Main {
                         ? new SimulationRequest(mode, java.util.List.of(first, second))
                         : logic ? new SimulationRequest("logic", java.util.List.of(operator.name(), av?"1":"0", bv?"1":"0"))
                         : new SimulationRequest("convert", java.util.List.of(input, Integer.toString(f), Integer.toString(t)));
-                String result = new SimulationService(usePython ? new PythonEngine(executable) : new JavaEngine()).execute(request);
+                String result = new SimulationCommand(new SimulationService(EngineFactory.create(usePython ? EngineFactory.Kind.PYTHON : EngineFactory.Kind.JAVA, executable)), request).execute();
                 return tab == 1 ? "Conversão: " + input + " (base " + f + ") → " + result + " (base " + t + ")" : result;
             }
             protected void done() { try {output.setText(get()); status.setText("Execução concluída");} catch(Exception e){status.setText("Falha na execução"); output.setText("Erro: "+(e.getCause()==null?e.getMessage():e.getCause().getMessage()));} finally {run.setEnabled(true);} }

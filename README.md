@@ -66,3 +66,7 @@ JUnit 5 e Surefire executam testes parametrizados. `mvn clean verify` gera o rel
 Jucelio Farias Coelho. Licença ainda não definida; publicação pública não implica autorização de reutilização.
 
 - [ADR 002 — separação dos motores](docs/adr/002-engine-port.md)
+
+## v0.3.4 — Design Patterns
+
+Strategy, Simple Factory, Command, Registry e Adapter. Consulte [ADR 003](docs/adr/003-patterns.md).
