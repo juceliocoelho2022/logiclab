@@ -1,3 +1,8 @@
+## v0.3.1 — Contract transport fix
+
+- Encode Java probe arguments as UTF-8 hex to avoid platform command-line Unicode conversion.
+- Add Arabic-Indic and fullwidth hexadecimal regression cases.
+
 # v0.3.0
 - Três laboratórios de programação e contrato comum de conversão.
 - Testes cruzados Java/Python e CI atualizado.

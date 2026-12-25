@@ -10,6 +10,8 @@ cases = [
  (['convert','1_0','10','2'],None),
  (['convert','0xFF','16','10'],None),
  (['convert','１２','10','2'],None),
+ (['convert','١٢','10','2'],None),
+ (['convert','ＦＦ','16','10'],None),
  (['convert','2','2','10'],None),
  (['convert','9'*257,'10','2'],None),
  (['convert','1','3','2'],None),
@@ -25,6 +27,7 @@ cases = [
 ]
 for args, expected in cases:
     for cmd in (['java','-Dfile.encoding=UTF-8','-cp',CLASSES,'br.com.logiclab.ContractProbe'],[sys.executable,'-X','utf8','python/logic_engine.py']):
-        result=subprocess.run(cmd+args,cwd=ROOT,capture_output=True,encoding='utf-8',timeout=10)
+        wire_args = [arg.encode("utf-8").hex() for arg in args] if cmd[0] == "java" else args
+        result=subprocess.run(cmd+wire_args,cwd=ROOT,capture_output=True,encoding='utf-8',timeout=10)
         assert (result.returncode==1 if expected is None else result.returncode==0 and result.stdout.rstrip('\n')==expected), (args,cmd,result)
 print(f'{len(cases)} casos de contrato aprovados em ambos os motores')
